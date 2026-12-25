@@ -26,6 +26,10 @@ contain breaking changes.
 
 ### Added
 
+- Brand: the Advanced Sitemap logo (a sitemap tree), its wordmark for light
+  and dark backgrounds, a social preview image and a short brand guide in
+  `assets/brand/`.
+
 - Lot F (final validation): CI tests on ARM64 Linux and Windows
   (`ubuntu-24.04-arm`, `windows-11-arm`) and a `determinism` job that
   requires the same output bytes on every platform after `generate` and

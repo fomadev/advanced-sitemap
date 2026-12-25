@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-wordmark-dark.svg">
+    <img src="assets/brand/logo-wordmark.svg" alt="Advanced Sitemap" width="360">
+  </picture>
+</p>
+
 # Advanced Sitemap
 
 **One engine. Multiple languages. Every framework.**
