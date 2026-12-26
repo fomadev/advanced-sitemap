@@ -1,0 +1,142 @@
+name: Node binding
+
+# Builds the N-API addon (bindings/node) for every supported platform,
+# runs its tests where the runner can load it, and packs the npm packages.
+# The packages are kept as workflow artifacts only: nothing is published.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    working-directory: bindings/node
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned toolchain
+        run: rustup toolchain install
+      - run: cargo fmt --check
+      - run: cargo clippy --locked -- -D warnings
+      - uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2
+        with:
+          manifest-path: bindings/node/Cargo.toml
+          arguments: --all-features
+          command-arguments: --config deny.toml
+
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { triple: linux-x64-gnu, target: x86_64-unknown-linux-gnu, os: ubuntu-22.04, test: true }
+          - { triple: linux-arm64-gnu, target: aarch64-unknown-linux-gnu, os: ubuntu-22.04-arm, test: true }
+          - { triple: darwin-arm64, target: aarch64-apple-darwin, os: macos-latest, test: true }
+          - { triple: darwin-x64, target: x86_64-apple-darwin, os: macos-latest, test: false }
+          - { triple: win32-x64-msvc, target: x86_64-pc-windows-msvc, os: windows-latest, test: true }
+          - { triple: win32-arm64-msvc, target: aarch64-pc-windows-msvc, os: windows-11-arm, test: true }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install pinned toolchain and target
+        shell: bash
+        run: |
+          rustup toolchain install
+          rustup target add ${{ matrix.target }}
+      - name: Build
+        run: node scripts/build.mjs --release --target ${{ matrix.target }}
+      - name: Test (Node 18, 20, 22)
+        if: matrix.test
+        shell: bash
+        run: |
+          npm test
+          for v in 18 20; do npx -y node@$v --test test/*.test.js; done
+      - name: Pack
+        shell: bash
+        run: |
+          node scripts/platform-package.mjs ${{ matrix.triple }}
+          ls -l engine.${{ matrix.triple }}.node
+          mkdir -p ../../dist && cd npm/${{ matrix.triple }} && npm pack --pack-destination ../../../../dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: node-${{ matrix.triple }}
+          path: dist/*.tgz
+          retention-days: 14
+
+  # musl: built and tested inside Alpine, where the addon must load.
+  build-musl:
+    runs-on: ubuntu-latest
+    container: node:22-alpine
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install build tools and the pinned toolchain
+        working-directory: .
+        run: |
+          apk add --no-cache bash build-base curl
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Toolchain
+        run: rustup toolchain install && rustup target add x86_64-unknown-linux-musl
+      - name: Build
+        # A cdylib cannot be linked statically against musl.
+        env:
+          RUSTFLAGS: -C target-feature=-crt-static
+        run: node scripts/build.mjs --release --target x86_64-unknown-linux-musl
+      - name: Test
+        run: npm test
+      - name: Pack
+        run: |
+          node scripts/platform-package.mjs linux-x64-musl
+          mkdir -p ../../dist && cd npm/linux-x64-musl && npm pack --pack-destination ../../../../dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: node-linux-x64-musl
+          path: dist/*.tgz
+          retention-days: 14
+
+  package:
+    needs: [build, build-musl]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Pack the main package
+        run: |
+          cp ../../LICENSE LICENSE
+          mkdir -p ../../dist && npm pack --pack-destination ../../dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: node-*
+          path: dist
+          merge-multiple: true
+      - name: Install from the packed files and run the tests
+        working-directory: .
+        run: |
+          mkdir smoke && cd smoke && npm init -y >/dev/null
+          npm install --omit=optional ../dist/advanced-sitemap-engine-0*.tgz ../dist/advanced-sitemap-engine-linux-x64-gnu-*.tgz
+          cp -r ../bindings/node/test . && sed -i "s#require('..')#require('@advanced-sitemap/engine')#; s#require('../package.json')#require('@advanced-sitemap/engine/package.json')#" test/engine.test.js
+          node --test test/*.test.js
+      - name: SHA256SUMS
+        working-directory: dist
+        run: sha256sum *.tgz | tee SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: node-packages
+          path: dist/*
+          retention-days: 14
