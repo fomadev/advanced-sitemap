@@ -11,7 +11,7 @@
 use std::fmt;
 use std::io::{self, Write};
 
-use sitemap_model::{IndexEntry, News, UrlEntry, Video};
+use advanced_sitemap_model::{IndexEntry, News, UrlEntry, Video};
 
 /// The XML declaration that starts every document.
 pub const XML_DECLARATION: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
@@ -237,7 +237,7 @@ pub fn escape_into(out: &mut Vec<u8>, text: &str) -> Result<(), XmlError> {
 }
 
 fn is_forbidden(ch: char) -> bool {
-    sitemap_model::is_xml_forbidden(ch)
+    advanced_sitemap_model::is_xml_forbidden(ch)
 }
 
 fn element(out: &mut Vec<u8>, indent: &str, name: &str, text: &str) -> Result<(), XmlError> {
@@ -496,7 +496,7 @@ pub fn urlset_to_vec(entries: &[UrlEntry]) -> Result<Vec<u8>, XmlError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use sitemap_model::{ChangeFreq, LanguageTag, Priority, SitemapUrl, W3cDateTime};
+    use advanced_sitemap_model::{ChangeFreq, LanguageTag, Priority, SitemapUrl, W3cDateTime};
 
     fn url(s: &str) -> SitemapUrl {
         SitemapUrl::new(s).unwrap()
@@ -683,7 +683,7 @@ mod tests {
 #[cfg(test)]
 mod video_tests {
     use super::*;
-    use sitemap_model::SitemapUrl;
+    use advanced_sitemap_model::SitemapUrl;
 
     fn url(s: &str) -> SitemapUrl {
         SitemapUrl::new(s).unwrap_or_else(|e| panic!("{s}: {e}"))

@@ -1,15 +1,19 @@
 [package]
-name = "sitemap-validation"
+name = "advanced-sitemap-validation"
 description = "Structural and semantic validation of sitemap records, producing structured diagnostics."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
 publish.workspace = true
 
 [dependencies]
-sitemap-model.workspace = true
+advanced-sitemap-model.workspace = true
 
 [lints]
 workspace = true

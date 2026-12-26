@@ -3,16 +3,18 @@ use std::io::{self, BufReader};
 use std::num::NonZeroU32;
 use std::path::{Path, PathBuf};
 
-use sitemap_index::{IndexMode, Layout, PartitionLimits, PartitionStrategy, PublicBaseUrl};
-use sitemap_model::limits::{MAX_SITEMAP_BYTES, MAX_URLS_PER_SITEMAP};
-use sitemap_model::{SitemapUrl, W3cDateTime};
-use sitemap_protocol::{
+use advanced_sitemap_index::{
+    IndexMode, Layout, PartitionLimits, PartitionStrategy, PublicBaseUrl,
+};
+use advanced_sitemap_model::limits::{MAX_SITEMAP_BYTES, MAX_URLS_PER_SITEMAP};
+use advanced_sitemap_model::{SitemapUrl, W3cDateTime};
+use advanced_sitemap_protocol::{
     ConfigDocument, DEFAULT_MAX_DOCUMENT_BYTES, DEFAULT_MAX_LINE_BYTES, ExtensionSetting,
     IndexSetting, InvalidPolicySetting, JsonArrayReader, JsonlReader, PublishSetting, SourceFormat,
     SourceRecord, StrategySetting, ValidationModeSetting,
 };
-use sitemap_validation::{ValidationMode, ValidationOptions};
-use sitemap_xml::Namespaces;
+use advanced_sitemap_validation::{ValidationMode, ValidationOptions};
+use advanced_sitemap_xml::Namespaces;
 
 use crate::engine::{EngineConfig, EngineError, InvalidPolicy, PublishPolicy, SnapshotSettings};
 

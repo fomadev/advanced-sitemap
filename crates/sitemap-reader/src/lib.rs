@@ -2,7 +2,7 @@
 //!
 //! [`inspect`] reads a `<urlset>` or `<sitemapindex>` document, plain or
 //! gzip-compressed, checks its structure, validates every entry with the same
-//! rules as the generator ([`sitemap_validation`]), and hands each valid
+//! rules as the generator ([`advanced_sitemap_validation`]), and hands each valid
 //! entry to a callback. Memory stays bounded: entries are not collected,
 //! only a 128-bit fingerprint per URL when deduplication is on.
 //!
@@ -32,20 +32,20 @@ use std::fmt;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{self, BufRead, BufReader, Read};
 
+use advanced_sitemap_model::limits::{
+    MAX_NEWS_PER_SITEMAP, MAX_SITEMAP_BYTES, MAX_SITEMAPS_PER_INDEX, MAX_URLS_PER_SITEMAP,
+};
+use advanced_sitemap_model::{
+    Diagnostic, DiagnosticCode, IndexEntry, Location, RawAlternate, RawImage, RawNews,
+    RawNewsPublication, RawUrlRecord, RawVideo, RawVideoPlatform, RawVideoRestriction,
+    RawVideoUploader, UrlEntry,
+};
+use advanced_sitemap_validation::{ValidationMode, ValidationOptions, Validator};
 use flate2::bufread::MultiGzDecoder;
 use quick_xml::XmlVersion;
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::name::ResolveResult;
 use quick_xml::reader::NsReader;
-use sitemap_model::limits::{
-    MAX_NEWS_PER_SITEMAP, MAX_SITEMAP_BYTES, MAX_SITEMAPS_PER_INDEX, MAX_URLS_PER_SITEMAP,
-};
-use sitemap_model::{
-    Diagnostic, DiagnosticCode, IndexEntry, Location, RawAlternate, RawImage, RawNews,
-    RawNewsPublication, RawUrlRecord, RawVideo, RawVideoPlatform, RawVideoRestriction,
-    RawVideoUploader, UrlEntry,
-};
-use sitemap_validation::{ValidationMode, ValidationOptions, Validator};
 
 /// Namespace of the sitemap protocol.
 pub const SITEMAP_NS: &str = "http://www.sitemaps.org/schemas/sitemap/0.9";

@@ -2,7 +2,7 @@
 
 The licenses of the dependencies (MIT, Apache-2.0, Unicode-3.0...) require
 their notices to accompany the binaries that contain them. This script
-walks the normal (run-time) dependency graph of `sitemap-cli` for one
+walks the normal (run-time) dependency graph of `advanced-sitemap-cli` for one
 target, as resolved by `cargo metadata --locked`, and copies the license
 files each crate ships (LICENSE*, LICENCE*, COPYING*, NOTICE*, UNLICENSE).
 
@@ -44,7 +44,7 @@ def runtime_packages(meta):
     packages = {p["id"]: p for p in meta["packages"]}
     nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
     workspace = set(meta["workspace_members"])
-    root = next(i for i in workspace if packages[i]["name"] == "sitemap-cli")
+    root = next(i for i in workspace if packages[i]["name"] == "advanced-sitemap-cli")
 
     def proc_macro(pid):
         return any("proc-macro" in t["kind"] for t in packages[pid]["targets"])

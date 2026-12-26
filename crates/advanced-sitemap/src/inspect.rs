@@ -1,6 +1,6 @@
 //! Inspection of existing sitemap files (`advanced-sitemap inspect`).
 //!
-//! Wraps [`sitemap_reader::inspect`] with a serializable report. Only local
+//! Wraps [`advanced_sitemap_reader::inspect`] with a serializable report. Only local
 //! files and readers are supported: fetching remote sitemaps needs an SSRF
 //! guard and is not implemented yet.
 
@@ -9,9 +9,9 @@ use std::fs::File;
 use std::io::{self, Read};
 use std::path::Path;
 
+use advanced_sitemap_model::{Diagnostic, Severity};
+use advanced_sitemap_reader::{InspectOptions, InspectReport, Item};
 use serde::Serialize;
-use sitemap_model::{Diagnostic, Severity};
-use sitemap_reader::{InspectOptions, InspectReport, Item};
 
 use crate::report::SeverityCounts;
 
@@ -102,7 +102,7 @@ pub fn inspect_reader<R: Read>(
     options: &InspectOptions,
     on_item: impl FnMut(Item),
 ) -> io::Result<FileInspection> {
-    let report = sitemap_reader::inspect(input, options, on_item)?;
+    let report = advanced_sitemap_reader::inspect(input, options, on_item)?;
     Ok(FileInspection::new(label, report))
 }
 

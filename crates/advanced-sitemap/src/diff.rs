@@ -1,6 +1,6 @@
 //! `advanced-sitemap diff`: compares two sets of published sitemap files.
 //!
-//! Each side is read with the bounded reader ([`sitemap_reader`]), every
+//! Each side is read with the bounded reader ([`advanced_sitemap_reader`]), every
 //! valid `<url>` entry is re-encoded in the engine's canonical form and
 //! digested, and the two sides are compared through sorted snapshots (the
 //! same external sort and streaming diff as the change report). Formatting
@@ -11,9 +11,9 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
+use advanced_sitemap_reader::{InspectOptions, Item};
+use advanced_sitemap_snapshot::{Record, SnapshotBuilder, SnapshotReader, diff, digest128};
 use serde::Serialize;
-use sitemap_reader::{InspectOptions, Item};
-use sitemap_snapshot::{Record, SnapshotBuilder, SnapshotReader, diff, digest128};
 
 use crate::inspect::{FileInspection, inspect_reader};
 use crate::report::ChangesReport;
@@ -87,7 +87,7 @@ fn read_side(
             }
             if let Item::Url(entry) = item {
                 block.clear();
-                let pushed = sitemap_xml::encode_url(&entry, &mut block)
+                let pushed = advanced_sitemap_xml::encode_url(&entry, &mut block)
                     .map_err(|e| io::Error::other(e.to_string()))
                     .and_then(|()| {
                         builder.push(Record::new(entry.loc.as_str(), digest128(&block), 0))

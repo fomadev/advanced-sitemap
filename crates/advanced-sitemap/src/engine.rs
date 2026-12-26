@@ -5,18 +5,18 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{self, Write as _};
 use std::path::{Path, PathBuf};
 
-use sitemap_index::{
+use advanced_sitemap_index::{
     IndexMode, Layout, LayoutError, PartitionLimits, PartitionStrategy, PartitionSummary,
     Partitioner, PushError, plan_layout,
 };
-use sitemap_model::{Diagnostic, DiagnosticCode, Location, RawUrlRecord, UrlEntry};
-use sitemap_protocol::{DecodeError, SourceRecord};
-use sitemap_robots::RobotsConfig;
-use sitemap_storage::{ArtifactName, ArtifactStore, Publication};
-use sitemap_validation::{ValidationOptions, Validator};
-use sitemap_xml::{Namespaces, XmlError, write_sitemap_index};
+use advanced_sitemap_model::{Diagnostic, DiagnosticCode, Location, RawUrlRecord, UrlEntry};
+use advanced_sitemap_protocol::{DecodeError, SourceRecord};
+use advanced_sitemap_robots::RobotsConfig;
+use advanced_sitemap_storage::{ArtifactName, ArtifactStore, Publication};
+use advanced_sitemap_validation::{ValidationOptions, Validator};
+use advanced_sitemap_xml::{Namespaces, XmlError, write_sitemap_index};
 
-use sitemap_snapshot::{
+use advanced_sitemap_snapshot::{
     Digest, Record as SnapshotRecord, SnapshotBuilder, diff, digest128, open_file as open_snapshot,
 };
 
@@ -188,7 +188,7 @@ pub enum EngineError {
     /// Reading the source or writing to the store failed.
     Io(io::Error),
     /// The input document is unusable.
-    Protocol(sitemap_protocol::ProtocolError),
+    Protocol(advanced_sitemap_protocol::ProtocolError),
     /// Serialization failed for a reason validation should have prevented.
     Xml(XmlError),
     /// The delta mode cannot reproduce a full generation; nothing was
@@ -267,8 +267,8 @@ impl From<io::Error> for EngineError {
     }
 }
 
-impl From<sitemap_protocol::ProtocolError> for EngineError {
-    fn from(error: sitemap_protocol::ProtocolError) -> Self {
+impl From<advanced_sitemap_protocol::ProtocolError> for EngineError {
+    fn from(error: advanced_sitemap_protocol::ProtocolError) -> Self {
         EngineError::Protocol(error)
     }
 }
@@ -509,7 +509,7 @@ impl Engine {
                 Err(error) => return Err(error.into()),
             }
         }
-        Ok(sitemap_snapshot::to_hex(&digest128(&input)))
+        Ok(advanced_sitemap_snapshot::to_hex(&digest128(&input)))
     }
 
     /// Refuses the run when `expected_state` is set and differs from the
@@ -534,7 +534,7 @@ impl Engine {
         mut outcome: StreamOutcome,
         store: &mut dyn ArtifactStore,
         mode: RunMode,
-        description: sitemap_storage::StoreDescription,
+        description: advanced_sitemap_storage::StoreDescription,
     ) -> Result<GenerationReport, EngineError> {
         let keep_previous = outcome.keep_previous.take();
         match self.complete(outcome, store, mode) {
@@ -552,7 +552,7 @@ impl Engine {
                 };
                 let (diagnostics, diagnostic_counts, severity_counts) = collector.finish();
                 Ok(GenerationReport {
-                    schema_version: sitemap_protocol::REPORT_SCHEMA_VERSION,
+                    schema_version: advanced_sitemap_protocol::REPORT_SCHEMA_VERSION,
                     engine_version: crate::ENGINE_VERSION,
                     status,
                     stats,
@@ -855,14 +855,17 @@ impl Engine {
                 unchanged: reused_names.contains(publication.staged.as_str()),
                 entries: Some(partition.urls),
                 bytes: partition.bytes,
-                digest: partition.digest.as_ref().map(sitemap_snapshot::to_hex),
+                digest: partition
+                    .digest
+                    .as_ref()
+                    .map(advanced_sitemap_snapshot::to_hex),
             })
             .collect();
         // Reused partitions have no staged file: they stay as published.
         publications.retain(|p| !reused_names.contains(p.staged.as_str()));
 
         if let Some((name, entries)) = &plan.index {
-            let mut writer = sitemap_index::HashingWriter::new(store.create(name)?);
+            let mut writer = advanced_sitemap_index::HashingWriter::new(store.create(name)?);
             let bytes = write_sitemap_index(&mut writer, entries).map_err(|e| match e {
                 XmlError::Io(error) => EngineError::Io(error),
                 other => EngineError::Xml(other),
@@ -876,7 +879,7 @@ impl Engine {
                 unchanged: false,
                 entries: Some(entries.len() as u64),
                 bytes,
-                digest: Some(sitemap_snapshot::to_hex(&digest)),
+                digest: Some(advanced_sitemap_snapshot::to_hex(&digest)),
             });
         }
 
@@ -927,7 +930,9 @@ impl Engine {
                     unchanged: false,
                     entries: None,
                     bytes: text.len() as u64,
-                    digest: Some(sitemap_snapshot::to_hex(&digest128(text.as_bytes()))),
+                    digest: Some(advanced_sitemap_snapshot::to_hex(&digest128(
+                        text.as_bytes(),
+                    ))),
                 });
             }
         }
@@ -969,7 +974,7 @@ impl Engine {
                 unchanged: false,
                 entries: None,
                 bytes: bytes.len() as u64,
-                digest: Some(sitemap_snapshot::to_hex(&digest128(&bytes))),
+                digest: Some(advanced_sitemap_snapshot::to_hex(&digest128(&bytes))),
             });
         }
 
@@ -1018,7 +1023,7 @@ impl Engine {
     fn lock_destination(
         &self,
         store: &mut dyn ArtifactStore,
-    ) -> Result<Option<sitemap_storage::DirectoryLock>, EngineError> {
+    ) -> Result<Option<advanced_sitemap_storage::DirectoryLock>, EngineError> {
         let busy = |error: io::Error| {
             if error.kind() == io::ErrorKind::WouldBlock {
                 EngineError::Busy(error.to_string())
@@ -1028,7 +1033,7 @@ impl Engine {
         };
         store.lock().map_err(busy)?;
         match &self.config.snapshot {
-            Some(settings) => sitemap_storage::DirectoryLock::acquire(
+            Some(settings) => advanced_sitemap_storage::DirectoryLock::acquire(
                 &settings.directory,
                 &format!("{}.lock", self.config.layout.stem),
             )
@@ -1144,7 +1149,7 @@ impl Engine {
         );
         let finished = match (&result, mode) {
             (Ok(_), RunMode::Publish) => fs::rename(&temp, &path)
-                .and_then(|()| sitemap_storage::sync_dir(&settings.directory)),
+                .and_then(|()| advanced_sitemap_storage::sync_dir(&settings.directory)),
             _ => fs::remove_file(&temp),
         };
         let report = result?;

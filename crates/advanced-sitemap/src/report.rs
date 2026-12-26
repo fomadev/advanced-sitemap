@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
+use advanced_sitemap_model::{Diagnostic, DiagnosticCode, Location, Severity};
+use advanced_sitemap_storage::StoreDescription;
 use serde::Serialize;
-use sitemap_model::{Diagnostic, DiagnosticCode, Location, Severity};
-use sitemap_storage::StoreDescription;
 
 /// Outcome of a run.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -191,7 +191,7 @@ pub struct ChangesReport {
 
 impl ChangesReport {
     pub(crate) fn new(
-        set: sitemap_snapshot::ChangeSet,
+        set: advanced_sitemap_snapshot::ChangeSet,
         previous_snapshot: bool,
         config_changed: bool,
     ) -> Self {

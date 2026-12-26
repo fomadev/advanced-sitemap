@@ -1,7 +1,7 @@
 //! Measures BLAKE3 throughput on this machine (ADR-0011).
 //!
 //! ```text
-//! cargo run --release -p sitemap-snapshot --example digest_throughput
+//! cargo run --release -p advanced-sitemap-snapshot --example digest_throughput
 //! ```
 
 use std::time::Instant;

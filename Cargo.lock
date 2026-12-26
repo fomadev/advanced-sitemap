@@ -12,20 +12,103 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 name = "advanced-sitemap"
 version = "0.1.0"
 dependencies = [
+ "advanced-sitemap-index",
+ "advanced-sitemap-model",
+ "advanced-sitemap-protocol",
+ "advanced-sitemap-reader",
+ "advanced-sitemap-robots",
+ "advanced-sitemap-snapshot",
+ "advanced-sitemap-storage",
+ "advanced-sitemap-validation",
+ "advanced-sitemap-xml",
  "criterion",
  "flate2",
  "quick-xml",
  "serde",
  "serde_json",
- "sitemap-index",
- "sitemap-model",
- "sitemap-protocol",
- "sitemap-reader",
- "sitemap-robots",
- "sitemap-snapshot",
- "sitemap-storage",
- "sitemap-validation",
- "sitemap-xml",
+]
+
+[[package]]
+name = "advanced-sitemap-cli"
+version = "0.1.0"
+dependencies = [
+ "advanced-sitemap",
+ "clap",
+ "quick-xml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "advanced-sitemap-index"
+version = "0.1.0"
+dependencies = [
+ "advanced-sitemap-model",
+ "advanced-sitemap-storage",
+ "advanced-sitemap-xml",
+ "blake3",
+]
+
+[[package]]
+name = "advanced-sitemap-model"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "url",
+]
+
+[[package]]
+name = "advanced-sitemap-protocol"
+version = "0.1.0"
+dependencies = [
+ "advanced-sitemap-model",
+ "advanced-sitemap-robots",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "advanced-sitemap-reader"
+version = "0.1.0"
+dependencies = [
+ "advanced-sitemap-model",
+ "advanced-sitemap-validation",
+ "flate2",
+ "quick-xml",
+]
+
+[[package]]
+name = "advanced-sitemap-robots"
+version = "0.1.0"
+dependencies = [
+ "advanced-sitemap-model",
+ "serde",
+]
+
+[[package]]
+name = "advanced-sitemap-snapshot"
+version = "0.1.0"
+dependencies = [
+ "blake3",
+]
+
+[[package]]
+name = "advanced-sitemap-storage"
+version = "0.1.0"
+
+[[package]]
+name = "advanced-sitemap-validation"
+version = "0.1.0"
+dependencies = [
+ "advanced-sitemap-model",
+]
+
+[[package]]
+name = "advanced-sitemap-xml"
+version = "0.1.0"
+dependencies = [
+ "advanced-sitemap-model",
+ "quick-xml",
 ]
 
 [[package]]
@@ -660,89 +743,6 @@ name = "simd-adler32"
 version = "0.3.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
-
-[[package]]
-name = "sitemap-cli"
-version = "0.1.0"
-dependencies = [
- "advanced-sitemap",
- "clap",
- "quick-xml",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "sitemap-index"
-version = "0.1.0"
-dependencies = [
- "blake3",
- "sitemap-model",
- "sitemap-storage",
- "sitemap-xml",
-]
-
-[[package]]
-name = "sitemap-model"
-version = "0.1.0"
-dependencies = [
- "serde",
- "url",
-]
-
-[[package]]
-name = "sitemap-protocol"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "sitemap-model",
- "sitemap-robots",
-]
-
-[[package]]
-name = "sitemap-reader"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "quick-xml",
- "sitemap-model",
- "sitemap-validation",
-]
-
-[[package]]
-name = "sitemap-robots"
-version = "0.1.0"
-dependencies = [
- "serde",
- "sitemap-model",
-]
-
-[[package]]
-name = "sitemap-snapshot"
-version = "0.1.0"
-dependencies = [
- "blake3",
-]
-
-[[package]]
-name = "sitemap-storage"
-version = "0.1.0"
-
-[[package]]
-name = "sitemap-validation"
-version = "0.1.0"
-dependencies = [
- "sitemap-model",
-]
-
-[[package]]
-name = "sitemap-xml"
-version = "0.1.0"
-dependencies = [
- "quick-xml",
- "sitemap-model",
-]
 
 [[package]]
 name = "smallvec"

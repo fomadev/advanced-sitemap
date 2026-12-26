@@ -2,11 +2,11 @@
 
 use std::cmp::Ordering;
 
-use sitemap_model::limits::{
+use advanced_sitemap_model::limits::{
     MAX_VIDEO_DESCRIPTION_CHARS, MAX_VIDEO_DURATION_SECONDS, MAX_VIDEO_TAGS, MAX_VIDEO_TITLE_CHARS,
     MAX_VIDEO_UPLOADER_CHARS,
 };
-use sitemap_model::{
+use advanced_sitemap_model::{
     CountryCode, Diagnostic, DiagnosticCode, Location, Platform, RawUrlRecord, RawVideo,
     Relationship, SitemapUrl, Video, VideoPlatform, VideoRestriction, VideoUploader, W3cDateTime,
 };
@@ -290,7 +290,7 @@ impl Validator {
         let uploader = raw.uploader.as_ref().and_then(|u| {
             let name = u.name.as_deref().map(str::trim).unwrap_or_default();
             let length = name.chars().count();
-            if let Some(ch) = sitemap_model::xml_forbidden_char(name) {
+            if let Some(ch) = advanced_sitemap_model::xml_forbidden_char(name) {
                 self.emit(
                     out,
                     error(
@@ -386,7 +386,7 @@ impl Validator {
                 );
                 None
             }
-            Some(text) => match sitemap_model::xml_forbidden_char(text) {
+            Some(text) => match advanced_sitemap_model::xml_forbidden_char(text) {
                 Some(ch) => {
                     self.emit(
                         out,
@@ -458,7 +458,7 @@ impl Validator {
 
 #[cfg(test)]
 mod tests {
-    use sitemap_model::{RawVideoPlatform, RawVideoRestriction, RawVideoUploader};
+    use advanced_sitemap_model::{RawVideoPlatform, RawVideoRestriction, RawVideoUploader};
 
     use super::*;
     use crate::ValidationOptions;

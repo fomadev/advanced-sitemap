@@ -4,7 +4,7 @@ use std::marker::PhantomData;
 
 use serde::de::DeserializeOwned;
 
-use sitemap_model::RawUrlRecord;
+use advanced_sitemap_model::RawUrlRecord;
 
 use crate::ProtocolError;
 

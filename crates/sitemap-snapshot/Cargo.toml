@@ -1,11 +1,15 @@
 [package]
-name = "sitemap-snapshot"
+name = "advanced-sitemap-snapshot"
 description = "URL-level snapshots of a publication and the diff between two snapshots."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
 publish.workspace = true
 
 [dependencies]

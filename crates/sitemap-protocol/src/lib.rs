@@ -2,7 +2,7 @@
 //!
 //! * [`ConfigDocument`]: the versioned configuration document
 //!   (`schemas/config.v1.schema.json`).
-//! * URL records: [`sitemap_model::RawUrlRecord`] with its serde representation
+//! * URL records: [`advanced_sitemap_model::RawUrlRecord`] with its serde representation
 //!   (`schemas/url-record.v1.schema.json`).
 //! * Change feeds for the `delta` mode: [`ChangeRecord`].
 //! * Readers for JSON arrays and JSON Lines that decode records one by one, so

@@ -113,7 +113,7 @@ sauf exception justifiée par un `#[allow(..., reason = "...")]`.
 ## 7. Version minimale de Rust (MSRV)
 
 MSRV actuelle : **1.89** (`rust-version`, vérifiée par le job CI `msrv`).
-Proposition, en attente de décision : relever la MSRV est permis dans une
+Politique (décidée le 2026-12-26) : relever la MSRV est permis dans une
 version mineure (jamais dans un correctif), annoncé dans le CHANGELOG, et
 seulement vers une version de Rust publiée depuis au moins six mois.
 

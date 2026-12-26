@@ -8,6 +8,10 @@ contain breaking changes.
 
 ### Decided
 
+- 1.0 decisions: MSRV 1.89, raised only in a minor release and only to a
+  Rust release at least six months old; the current publication order is
+  kept for 1.x (R2); `--execution-mode` keeps its name.
+
 - ADR-0010 to ADR-0013 are accepted (lifecycle invariants, BLAKE3-128
   persisted digests and snapshot v2, `consistent-hash`, published files as
   the state of `apply`). Their formats are now part of the compatibility
@@ -16,6 +20,13 @@ contain breaking changes.
   is the rights holder.
 
 ### Changed (breaking for Rust callers)
+
+- Crate names: the library crates are now `advanced-sitemap-model`,
+  `-validation`, `-xml`, `-storage`, `-index`, `-protocol`, `-reader`,
+  `-robots` and `-snapshot` (Rust paths `advanced_sitemap_model::...`), and
+  the CLI package is `advanced-sitemap-cli` (the binary is still
+  `advanced-sitemap`). The facade `advanced-sitemap` keeps its name and its
+  re-exports. Each manifest carries the crates.io metadata.
 
 - Lot E (API): exported structs with public fields and enums that can grow
   are `#[non_exhaustive]`. Build them with their constructors

@@ -7,12 +7,12 @@
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
+use advanced_sitemap_index::{IndexMode, PartitionStrategy};
+use advanced_sitemap_model::Location;
+use advanced_sitemap_protocol::SourceFormat;
+use advanced_sitemap_validation::Validator;
+use advanced_sitemap_xml::{URLSET_FOOTER, encode_url, urlset_header};
 use serde::Serialize;
-use sitemap_index::{IndexMode, PartitionStrategy};
-use sitemap_model::Location;
-use sitemap_protocol::SourceFormat;
-use sitemap_validation::Validator;
-use sitemap_xml::{URLSET_FOOTER, encode_url, urlset_header};
 
 use crate::config::{InputSpec, ResolvedConfig, open_input};
 use crate::engine::{Engine, EngineError, InvalidPolicy};
@@ -190,11 +190,13 @@ pub fn explain_apply<I>(
 ) -> Result<ExecutionPlan, EngineError>
 where
     I: IntoIterator<
-        Item = std::io::Result<sitemap_protocol::SourceRecord<sitemap_protocol::ChangeRecord>>,
+        Item = std::io::Result<
+            advanced_sitemap_protocol::SourceRecord<advanced_sitemap_protocol::ChangeRecord>,
+        >,
     >,
 {
     let engine = Engine::new(resolved.engine.clone())?;
-    let store = sitemap_storage::FsStore::new(&resolved.output_dir);
+    let store = advanced_sitemap_storage::FsStore::new(&resolved.output_dir);
     let plan = engine.plan_delta(changes, &store)?;
     let url_bytes = plan
         .touched_bytes
@@ -451,7 +453,7 @@ pub fn explain_with(
     };
 
     let engine = Engine::new(config.clone())?;
-    let store = sitemap_storage::FsStore::new(&resolved.output_dir);
+    let store = advanced_sitemap_storage::FsStore::new(&resolved.output_dir);
     let facts = execution::Facts {
         urls: valid_quantity,
         url_bytes: sample.average_url_bytes,
@@ -541,11 +543,11 @@ fn measure_migration(
     config: &crate::EngineConfig,
     path: &std::path::Path,
 ) -> std::io::Result<Option<MigrationPlan>> {
-    let Some(reader) = sitemap_snapshot::open_file(path)? else {
+    let Some(reader) = advanced_sitemap_snapshot::open_file(path)? else {
         return Ok(None);
     };
-    let config_changed =
-        *reader.config() != sitemap_snapshot::digest128(config.output_settings().as_bytes());
+    let config_changed = *reader.config()
+        != advanced_sitemap_snapshot::digest128(config.output_settings().as_bytes());
     let mut loads = vec![
         0u64;
         config

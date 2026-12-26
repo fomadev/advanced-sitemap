@@ -15,12 +15,14 @@ use std::fmt;
 use std::io;
 use std::num::NonZeroU32;
 
-use sitemap_model::limits::{
+use advanced_sitemap_model::limits::{
     MAX_NEWS_PER_SITEMAP, MAX_SITEMAP_BYTES, MAX_SITEMAPS_PER_INDEX, MAX_URLS_PER_SITEMAP,
 };
-use sitemap_model::{IndexEntry, SitemapUrl, UrlEntry, W3cDateTime};
-use sitemap_storage::{ArtifactName, ArtifactStore, ArtifactWriter, Publication};
-use sitemap_xml::{Namespaces, URLSET_FOOTER, UrlsetWriter, XmlError, encode_url, urlset_header};
+use advanced_sitemap_model::{IndexEntry, SitemapUrl, UrlEntry, W3cDateTime};
+use advanced_sitemap_storage::{ArtifactName, ArtifactStore, ArtifactWriter, Publication};
+use advanced_sitemap_xml::{
+    Namespaces, URLSET_FOOTER, UrlsetWriter, XmlError, encode_url, urlset_header,
+};
 
 pub use fnv::fnv1a64;
 
@@ -709,7 +711,7 @@ pub fn plan_layout(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use sitemap_storage::MemoryStore;
+    use advanced_sitemap_storage::MemoryStore;
 
     fn entry(i: usize) -> UrlEntry {
         UrlEntry::new(SitemapUrl::new(&format!("https://example.com/page/{i}")).unwrap())
@@ -733,9 +735,9 @@ mod tests {
     }
 
     fn news_entry(i: usize) -> UrlEntry {
-        entry(i).with_news(sitemap_model::News::new(
+        entry(i).with_news(advanced_sitemap_model::News::new(
             "The Example Times",
-            sitemap_model::NewsLanguage::parse("en").unwrap(),
+            advanced_sitemap_model::NewsLanguage::parse("en").unwrap(),
             W3cDateTime::parse("2026-11-21").unwrap(),
             format!("Article {i}"),
         ))
@@ -852,7 +854,7 @@ mod tests {
             SitemapUrl::new(&format!("https://example.com/{}", "a".repeat(2000))).unwrap(),
         )
         .with_alternate(
-            sitemap_model::LanguageTag::parse("en").unwrap(),
+            advanced_sitemap_model::LanguageTag::parse("en").unwrap(),
             SitemapUrl::new(&format!("https://example.com/{}", "b".repeat(2000))).unwrap(),
         );
         let store = MemoryStore::new();

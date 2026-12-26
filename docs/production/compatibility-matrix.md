@@ -27,9 +27,9 @@ testées (fixtures comparées en CI).
 | Raison du minimum | `File::try_lock` (1.89) pour le verrou ; `quick-xml` 0.42 exige 1.86 |
 | Édition | 2024 |
 
-Politique proposée (à valider) : la MSRV peut monter dans une version
-mineure avant 1.0 ; après 1.0, uniquement dans une version mineure, avec
-une MSRV d'au moins six mois, et jamais dans un correctif.
+Politique (décidée le 2026-12-26) : la MSRV ne monte que dans une version
+mineure, vers une version de Rust publiée depuis au moins six mois, et
+jamais dans un correctif.
 
 ## Formats persistants
 

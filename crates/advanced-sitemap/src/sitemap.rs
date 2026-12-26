@@ -2,9 +2,9 @@ use std::collections::HashSet;
 use std::fmt;
 use std::io::Write;
 
-use sitemap_model::UrlEntry;
-use sitemap_model::limits::{MAX_IMAGES_PER_URL, MAX_SITEMAP_BYTES, MAX_URLS_PER_SITEMAP};
-use sitemap_xml::{XmlError, urlset_to_vec};
+use advanced_sitemap_model::UrlEntry;
+use advanced_sitemap_model::limits::{MAX_IMAGES_PER_URL, MAX_SITEMAP_BYTES, MAX_URLS_PER_SITEMAP};
+use advanced_sitemap_xml::{XmlError, urlset_to_vec};
 
 /// A single sitemap document held in memory.
 ///

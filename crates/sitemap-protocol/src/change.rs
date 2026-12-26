@@ -8,8 +8,8 @@
 //! {"op": "delete", "loc": "https://example.com/b"}
 //! ```
 
+use advanced_sitemap_model::RawUrlRecord;
 use serde::{Deserialize, Serialize};
-use sitemap_model::RawUrlRecord;
 
 /// One operation of a change feed.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]

@@ -1,11 +1,16 @@
 [package]
-name = "sitemap-cli"
+name = "advanced-sitemap-cli"
 description = "The `advanced-sitemap` command-line interface."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories = ["command-line-utilities", "web-programming"]
+readme = "../../README.md"
 publish.workspace = true
 
 [[bin]]

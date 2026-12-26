@@ -4,7 +4,7 @@ use std::fs;
 use std::io;
 use std::path::PathBuf;
 
-use sitemap_snapshot::{
+use advanced_sitemap_snapshot::{
     ChangeSet, Record, SnapshotBuilder, SnapshotReader, diff, digest128, to_hex,
 };
 
@@ -165,7 +165,7 @@ fn diff_propagates_read_errors() {
 
 #[test]
 fn sequence_digest_depends_on_every_record_and_its_framing() {
-    use sitemap_snapshot::SequenceDigest;
+    use advanced_sitemap_snapshot::SequenceDigest;
     let digest = |records: &[(&str, u8)]| {
         let mut d = SequenceDigest::default();
         for (loc, content) in records {

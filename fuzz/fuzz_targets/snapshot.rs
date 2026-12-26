@@ -2,7 +2,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use sitemap_snapshot::{SnapshotReader, diff};
+use advanced_sitemap_snapshot::{SnapshotReader, diff};
 
 fuzz_target!(|data: &[u8]| {
     if let Ok(reader) = SnapshotReader::new(data) {

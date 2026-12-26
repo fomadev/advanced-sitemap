@@ -1,7 +1,7 @@
 //! Validation of the Google News extension.
 
-use sitemap_model::limits::NEWS_MAX_AGE_SECONDS;
-use sitemap_model::{
+use advanced_sitemap_model::limits::NEWS_MAX_AGE_SECONDS;
+use advanced_sitemap_model::{
     Diagnostic, DiagnosticCode, Location, News, NewsLanguage, RawUrlRecord, W3cDateTime,
 };
 
@@ -114,7 +114,7 @@ impl Validator {
                 );
                 None
             }
-            Some(text) => match sitemap_model::xml_forbidden_char(text) {
+            Some(text) => match advanced_sitemap_model::xml_forbidden_char(text) {
                 Some(ch) => {
                     self.emit(
                         out,
@@ -138,7 +138,7 @@ impl Validator {
 
 #[cfg(test)]
 mod tests {
-    use sitemap_model::{RawNews, RawNewsPublication};
+    use advanced_sitemap_model::{RawNews, RawNewsPublication};
 
     use super::*;
     use crate::ValidationOptions;

@@ -2,11 +2,13 @@
 
 use std::io::{self, Read, Write};
 
+use advanced_sitemap_model::{DiagnosticCode, SitemapUrl};
+use advanced_sitemap_reader::{
+    DocumentKind, InspectOptions, InspectReport, Item, ReaderLimits, inspect,
+};
+use advanced_sitemap_validation::{ValidationMode, ValidationOptions};
 use flate2::Compression;
 use flate2::write::GzEncoder;
-use sitemap_model::{DiagnosticCode, SitemapUrl};
-use sitemap_reader::{DocumentKind, InspectOptions, InspectReport, Item, ReaderLimits, inspect};
-use sitemap_validation::{ValidationMode, ValidationOptions};
 
 const HEAD: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">"#;

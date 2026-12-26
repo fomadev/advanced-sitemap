@@ -65,7 +65,7 @@ after the Rust core is stable). Known limits are listed in
 ## Quick start (CLI)
 
 ```sh
-cargo build --release -p sitemap-cli
+cargo build --release -p advanced-sitemap-cli
 # urls.jsonl: one record per line, e.g. {"loc":"https://example.com/","lastmod":"2026-11-21"}
 ./target/release/advanced-sitemap generate --input urls.jsonl --out dist \
     --site https://example.com --public-base-url https://example.com/
@@ -108,17 +108,17 @@ For large or streamed inputs, use `Engine` (see
 
 | Crate | Role |
 |---|---|
-| `sitemap-model` | Validated types, raw records, diagnostics, protocol limits |
-| `sitemap-validation` | Raw record to typed entry, with diagnostics |
-| `sitemap-xml` | Streaming XML writer |
-| `sitemap-storage` | Staged artifact stores (file system, memory, null), directory lock |
-| `sitemap-index` | Partitioning and index layout |
-| `sitemap-protocol` | Versioned JSON documents and bounded readers |
-| `sitemap-reader` | Bounded reader of existing sitemaps (XML or gzip), used by `inspect`, `diff` and `apply` |
-| `sitemap-robots` | Validated, deterministic robots.txt (RFC 9309) |
-| `sitemap-snapshot` | URL-level snapshot: BLAKE3 digests, sorted format, external sort, diff |
+| `advanced-sitemap-model` | Validated types, raw records, diagnostics, protocol limits |
+| `advanced-sitemap-validation` | Raw record to typed entry, with diagnostics |
+| `advanced-sitemap-xml` | Streaming XML writer |
+| `advanced-sitemap-storage` | Staged artifact stores (file system, memory, null), directory lock |
+| `advanced-sitemap-index` | Partitioning and index layout |
+| `advanced-sitemap-protocol` | Versioned JSON documents and bounded readers |
+| `advanced-sitemap-reader` | Bounded reader of existing sitemaps (XML or gzip), used by `inspect`, `diff` and `apply` |
+| `advanced-sitemap-robots` | Validated, deterministic robots.txt (RFC 9309) |
+| `advanced-sitemap-snapshot` | URL-level snapshot: BLAKE3 digests, sorted format, external sort, diff |
 | `advanced-sitemap` | Public facade: engine, builder, planner |
-| `sitemap-cli` | `advanced-sitemap` binary |
+| `advanced-sitemap-cli` | `advanced-sitemap` binary |
 
 ## License
 

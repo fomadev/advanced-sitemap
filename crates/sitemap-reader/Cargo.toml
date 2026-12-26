@@ -1,16 +1,20 @@
 [package]
-name = "sitemap-reader"
+name = "advanced-sitemap-reader"
 description = "Bounded, streaming reader and inspector for existing sitemap and sitemap index files."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
 publish.workspace = true
 
 [dependencies]
-sitemap-model.workspace = true
-sitemap-validation.workspace = true
+advanced-sitemap-model.workspace = true
+advanced-sitemap-validation.workspace = true
 quick-xml.workspace = true
 flate2.workspace = true
 
