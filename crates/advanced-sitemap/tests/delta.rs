@@ -415,3 +415,109 @@ fn a_feed_over_the_operation_limit_is_refused_before_writing() {
     let report = apply(&config, repeated, &mut store.clone()).unwrap();
     assert_eq!(report.stats.duplicates, 7);
 }
+
+/// Two partitions of one URL each: the output still equals a full
+/// generation, including when a feed leaves a single file.
+#[test]
+fn delta_with_one_url_per_partition_matches_a_full_generation() {
+    let state = StateDir::new("one-each");
+    let reference_state = StateDir::new("one-each-reference");
+    let strategy = PartitionStrategy::StableHash {
+        partitions: NonZeroU32::new(2).unwrap(),
+    };
+    let config = config(strategy, &state);
+    let reference_config = {
+        let mut c = config.clone();
+        c.snapshot = Some(SnapshotSettings::new(&reference_state.0));
+        c
+    };
+    // Two pages that land in different partitions.
+    let first = 0u64;
+    let first_partition = strategy
+        .hash_partition(&format!("https://example.com/p/{first}"))
+        .unwrap();
+    let second = (1..1000u64)
+        .find(|id| {
+            strategy.hash_partition(&format!("https://example.com/p/{id}")) != Some(first_partition)
+        })
+        .unwrap();
+    let mut pages: BTreeMap<u64, u64> = [(first, 0), (second, 0)].into();
+    let store = MemoryStore::new();
+    let initial = full(&config, &pages, &mut store.clone());
+    assert!(
+        initial.artifacts.len() == 4,
+        "index, 2 partitions and the manifest: {:?}",
+        initial.artifacts
+    );
+
+    // Both partitions are touched: every file is rewritten.
+    pages.insert(first, 5);
+    pages.insert(second, 7);
+    let report = apply(
+        &config,
+        vec![
+            ChangeRecord::Upsert {
+                url: record(first, 5),
+            },
+            ChangeRecord::Upsert {
+                url: record(second, 7),
+            },
+        ],
+        &mut store.clone(),
+    )
+    .unwrap();
+    assert_eq!(
+        report.status,
+        RunStatus::Published,
+        "{:?}",
+        report.diagnostics
+    );
+    let fresh = MemoryStore::new();
+    let expected = full(&reference_config, &pages, &mut fresh.clone());
+    assert_eq!(
+        current_files(&report, &store),
+        current_files(&expected, &fresh)
+    );
+    assert_eq!(
+        store.published().unwrap().keys().collect::<Vec<_>>(),
+        fresh.published().unwrap().keys().collect::<Vec<_>>(),
+        "no stale file is left"
+    );
+
+    // Emptying one partition while rewriting the other leaves a single
+    // file: sitemap.xml becomes a urlset, as in a full generation, and the
+    // next feed is refused until a full generation.
+    pages.remove(&first);
+    pages.insert(second, 9);
+    let collapsed = apply(
+        &config,
+        vec![
+            ChangeRecord::Delete {
+                loc: format!("https://example.com/p/{first}"),
+            },
+            ChangeRecord::Upsert {
+                url: record(second, 9),
+            },
+        ],
+        &mut store.clone(),
+    )
+    .unwrap();
+    assert_eq!(collapsed.status, RunStatus::Published);
+    let fresh = MemoryStore::new();
+    let _ = std::fs::remove_dir_all(&reference_state.0);
+    let expected = full(&reference_config, &pages, &mut fresh.clone());
+    assert_eq!(
+        current_files(&collapsed, &store),
+        current_files(&expected, &fresh)
+    );
+    let root = String::from_utf8(store.published().unwrap()["sitemap.xml"].clone()).unwrap();
+    assert!(root.contains("<urlset"), "{root}");
+    let next = refused(apply(
+        &config,
+        vec![ChangeRecord::Upsert {
+            url: record(first, 1),
+        }],
+        &mut store.clone(),
+    ));
+    assert!(next.contains("run a full generation"), "{next}");
+}
