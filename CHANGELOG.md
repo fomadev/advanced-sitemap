@@ -6,6 +6,14 @@ contain breaking changes.
 
 ## [Unreleased]
 
+### Added
+
+- Node.js binding `@advanced-sitemap/engine` (N-API, `bindings/node`):
+  `generate`, `validate`, `generateInMemory`, `apply`, `explain`, `doctor`,
+  `inspect`, `inspectFiles` and `diff`, returning the CLI's JSON documents,
+  with TypeScript types. Prebuilt addons for seven platforms are built,
+  tested and packed in CI (`node-binding.yml`); nothing is published.
+
 ### Decided
 
 - 1.0 decisions: MSRV 1.89, raised only in a minor release and only to a
