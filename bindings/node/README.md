@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/fomadev/advanced-sitemap/main/assets/brand/logo-wordmark.svg" alt="Advanced Sitemap" width="320">
+  <img src="https://raw.githubusercontent.com/fomadev/advanced-sitemap/main/assets/brand/logo-wordmark.svg" alt="Advanced Sitemap" width="380">
 </p>
 
 # @advanced-sitemap/engine
