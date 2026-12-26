@@ -141,3 +141,30 @@ jobs:
       - uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2
         with:
           command: check advisories licenses bans sources
+
+  semver:
+    # Compares the public API of the library crates with the latest release
+    # tag. Before the first tag there is nothing to compare against.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Install pinned toolchain
+        run: rustup toolchain install
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
+        with:
+          tool: cargo-semver-checks
+      - name: cargo semver-checks against the latest release
+        run: |
+          base=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
+          if [ -z "$base" ]; then
+            echo "No release tag yet: nothing to compare against."
+            exit 0
+          fi
+          echo "Baseline: $base"
+          cargo semver-checks --baseline-rev "$base" \
+            -p advanced-sitemap -p advanced-sitemap-model -p advanced-sitemap-validation \
+            -p advanced-sitemap-xml -p advanced-sitemap-storage -p advanced-sitemap-index \
+            -p advanced-sitemap-protocol -p advanced-sitemap-reader -p advanced-sitemap-robots \
+            -p advanced-sitemap-snapshot
