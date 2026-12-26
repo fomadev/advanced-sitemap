@@ -14,7 +14,7 @@ use crate::report::{ArtifactKind, ArtifactReport};
 pub struct Manifest {
     /// Manifest format version.
     pub schema_version: String,
-    /// Producer, e.g. `advanced-sitemap 0.1.0`.
+    /// Producer, e.g. `advanced-sitemap 1.0.0`.
     pub generator: String,
     /// Total URLs across sitemap files.
     pub total_urls: u64,
