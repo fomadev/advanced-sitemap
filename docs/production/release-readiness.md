@@ -65,13 +65,30 @@ publication. Le commit figure dans le nom de l'archive et dans
 
 ## 5. Publier, une fois autorisé (non fait)
 
-1. Fixer la version (`0.1.0` ou `0.1.0-rc.1`), compléter le CHANGELOG.
-2. Lancer `Release candidate` sur le commit, vérifier `SHA256SUMS`.
-3. Créer le tag et la release GitHub avec ces archives.
-4. Ajouter `cargo semver-checks` à la CI avec cette version comme
-   référence.
-5. crates.io, si décidé : retirer `publish = false` crate par crate, dans
-   l'ordre des dépendances.
+Le workflow `release.yml` démarre quand un tag `vX.Y.Z` est poussé. Il
+vérifie que le tag, la version des crates, celle du paquet npm et le
+CHANGELOG concordent. Il reconstruit tout avec `Release candidate` et
+`Node binding`. Puis trois jobs publient, chacun dans l'environnement
+GitHub `release` :
+
+1. release GitHub en brouillon : archives de la CLI, tarballs npm et un
+   `SHA256SUMS` commun ;
+2. npm : les sept paquets de plateforme, puis `@advanced-sitemap/engine`,
+   avec provenance ;
+3. crates.io : `cargo publish --workspace`, dans l'ordre des dépendances.
+   Le job refuse de partir tant qu'un manifeste contient `publish = false`.
+
+Avant le premier tag, le propriétaire du dépôt doit :
+
+- créer l'environnement `release` avec des relecteurs obligatoires, pour
+  qu'aucun de ces jobs ne parte sans approbation ;
+- y ranger les secrets `NPM_TOKEN` et `CARGO_REGISTRY_TOKEN` ;
+- posséder le scope npm `@advanced-sitemap` ;
+- retirer `publish = false` des manifestes, s'il publie sur crates.io.
+
+Le job `semver` de la CI compare l'API publique des crates de bibliothèque
+au dernier tag de release (`cargo semver-checks`). Il ne compare rien tant
+qu'aucun tag n'existe.
 
 ## 6. Retour arrière
 

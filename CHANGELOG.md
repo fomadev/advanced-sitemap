@@ -13,6 +13,11 @@ contain breaking changes.
   `inspect`, `inspectFiles` and `diff`, returning the CLI's JSON documents,
   with TypeScript types. Prebuilt addons for seven platforms are built,
   tested and packed in CI (`node-binding.yml`); nothing is published.
+- Release workflow (`release.yml`), started by a version tag. It checks
+  that the versions agree, rebuilds every artifact, and then publishes a
+  draft GitHub release, the npm packages and the crates. Each publishing job
+  waits for approval in the protected `release` environment.
+- CI job `semver`: `cargo semver-checks` against the latest release tag.
 
 ### Decided
 
