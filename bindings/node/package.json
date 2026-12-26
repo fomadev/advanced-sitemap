@@ -14,7 +14,7 @@
   "main": "index.js",
   "types": "index.d.ts",
   "files": ["index.js", "index.d.ts", "triple.js", "LICENSE", "README.md"],
-  "engines": { "node": ">=18.17" },
+  "engines": { "node": ">=20" },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.js"

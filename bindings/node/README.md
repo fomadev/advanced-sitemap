@@ -30,7 +30,7 @@ npm installs the prebuilt addon that matches your platform, chosen by `os`,
 | Windows x64 | `win32-x64-msvc` |
 | Windows ARM64 | `win32-arm64-msvc` |
 
-You need Node.js 18.17 or later. Native addons do not load in edge runtimes
+You need Node.js 20 or later (tested on 20, 22 and 24). Native addons do not load in edge runtimes
 or in browsers. In those, generate at build time or in a Node.js route.
 
 ## Use

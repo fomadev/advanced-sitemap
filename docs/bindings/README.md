@@ -22,7 +22,7 @@ JSON v1 et les fixtures `fixtures/conformance`.
   (`@advanced-sitemap/engine-<triple>`, champs `os`, `cpu`, `libc`) en
   dépendances optionnelles. Sept cibles : Linux x64 glibc et musl, Linux
   ARM64, macOS ARM64 et x64, Windows x64 et ARM64. Le workflow
-  `node-binding.yml` les construit, les teste (Node 18, 20 et 22) et les
+  `node-binding.yml` les construit, les teste (Node 20, 22 et 24) et les
   empaquette ; rien n'est publié.
 - Le runtime Edge et les navigateurs ne chargent pas d'addon natif.
 

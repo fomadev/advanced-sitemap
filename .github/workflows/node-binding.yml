@@ -29,11 +29,15 @@ jobs:
         run: rustup toolchain install
       - run: cargo fmt --check
       - run: cargo clippy --locked -- -D warnings
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # cargo-deny reads deny.toml from the repository root (a parent of the manifest).
       - uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2
         with:
           manifest-path: bindings/node/Cargo.toml
-          arguments: --all-features
-          command-arguments: --config deny.toml
+          command: check advisories licenses bans sources
 
   build:
     strategy:
@@ -51,7 +55,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 24
       - name: Install pinned toolchain and target
         shell: bash
         run: |
@@ -59,12 +63,12 @@ jobs:
           rustup target add ${{ matrix.target }}
       - name: Build
         run: node scripts/build.mjs --release --target ${{ matrix.target }}
-      - name: Test (Node 18, 20, 22)
+      - name: Test (Node 20, 22, 24)
         if: matrix.test
         shell: bash
         run: |
           npm test
-          for v in 18 20; do npx -y node@$v --test test/*.test.js; done
+          for v in 20 22; do npx -y node@$v --test test/*.test.js; done
       - name: Pack
         shell: bash
         run: |
@@ -80,7 +84,7 @@ jobs:
   # musl: built and tested inside Alpine, where the addon must load.
   build-musl:
     runs-on: ubuntu-latest
-    container: node:22-alpine
+    container: node:24-alpine
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install build tools and the pinned toolchain
@@ -115,7 +119,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 24
       - name: Pack the main package
         run: |
           cp ../../LICENSE LICENSE
