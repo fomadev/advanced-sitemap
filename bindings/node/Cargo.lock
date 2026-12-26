@@ -10,7 +10,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "advanced-sitemap"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "advanced-sitemap-index",
  "advanced-sitemap-model",
@@ -27,7 +27,7 @@ dependencies = [
 
 [[package]]
 name = "advanced-sitemap-index"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "advanced-sitemap-model",
  "advanced-sitemap-storage",
@@ -37,7 +37,7 @@ dependencies = [
 
 [[package]]
 name = "advanced-sitemap-model"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "serde",
  "url",
@@ -45,7 +45,7 @@ dependencies = [
 
 [[package]]
 name = "advanced-sitemap-node"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "advanced-sitemap",
  "napi",
@@ -57,7 +57,7 @@ dependencies = [
 
 [[package]]
 name = "advanced-sitemap-protocol"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "advanced-sitemap-model",
  "advanced-sitemap-robots",
@@ -67,7 +67,7 @@ dependencies = [
 
 [[package]]
 name = "advanced-sitemap-reader"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "advanced-sitemap-model",
  "advanced-sitemap-validation",
@@ -77,7 +77,7 @@ dependencies = [
 
 [[package]]
 name = "advanced-sitemap-robots"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "advanced-sitemap-model",
  "serde",
@@ -85,25 +85,25 @@ dependencies = [
 
 [[package]]
 name = "advanced-sitemap-snapshot"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
 ]
 
 [[package]]
 name = "advanced-sitemap-storage"
-version = "0.1.0"
+version = "1.0.0"
 
 [[package]]
 name = "advanced-sitemap-validation"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "advanced-sitemap-model",
 ]
 
 [[package]]
 name = "advanced-sitemap-xml"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "advanced-sitemap-model",
 ]
