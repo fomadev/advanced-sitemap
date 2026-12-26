@@ -1,8 +1,8 @@
 # Brand assets
 
-The Advanced Sitemap mark is a sitemap tree: one index distributing to its
-child sitemaps, the structure the engine writes. The highlighted child is
-the file being produced.
+The Advanced Sitemap mark is an "A" drawn as a sitemap tree: the ringed
+node at the top is the index, and the three nodes at the base are the child
+sitemaps it distributes to, the structure the engine writes.
 
 | File | Use |
 |---|---|
@@ -15,17 +15,20 @@ the file being produced.
 
 | Name | Value | Role |
 |---|---|---|
-| Ink | `#14213D` | Tile, text on light backgrounds |
-| Cream | `#F4F1EA` | Tree, text on dark backgrounds |
-| Signal | `#E4572E` | Highlighted child, accents |
+| Night | `#1E293B` to `#0B1120` | Tile (diagonal gradient) |
+| Ember | `#FDBA74` to `#EA580C` | Tree (vertical gradient); `#EA580C` for "sitemap" in the name |
+| Ink | `#0F172A` | Name on light backgrounds |
+| Slate | `#64748B` (light), `#94A3B8` (dark) | Tagline |
 
 ## Rules
 
 - Keep the mark on its tile; do not recolour the tree or change its proportions.
+- Integrations put their framework's badge after the mark, joined by a "+",
+  and prefix the name (for example `next-advanced-sitemap`).
 - Leave clear space around the mark of at least a quarter of its width.
 - Below 24 px, use the mark without the name.
-- The name is set in a bold sans-serif (Segoe UI, Inter or Helvetica). The
+- The name is set in an extra-bold sans-serif (Inter, Segoe UI or Helvetica). The
   PNG files are the reference rendering.
 
-The integrations (Next.js, PHP and others) and Advanced Sitemap Cloud use
-these files unchanged.
+Advanced Sitemap Cloud uses these files unchanged. Each integration (Next.js,
+PHP and others) keeps its co-branded variant in its own repository.
