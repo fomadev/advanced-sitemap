@@ -134,7 +134,8 @@ jobs:
         working-directory: .
         run: |
           mkdir smoke && cd smoke && npm init -y >/dev/null
-          npm install --omit=optional ../dist/advanced-sitemap-engine-0*.tgz ../dist/advanced-sitemap-engine-linux-x64-gnu-*.tgz
+          version=$(node -p "require('../bindings/node/package.json').version")
+          npm install --omit=optional "../dist/advanced-sitemap-engine-$version.tgz" "../dist/advanced-sitemap-engine-linux-x64-gnu-$version.tgz"
           cp -r ../bindings/node/test . && sed -i "s#require('..')#require('@advanced-sitemap/engine')#; s#require('../package.json')#require('@advanced-sitemap/engine/package.json')#" test/engine.test.js
           node --test test/*.test.js
       - name: SHA256SUMS
