@@ -18,15 +18,17 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::io;
 
-use sitemap_index::{PartitionSummary, PushError, partition_name};
-use sitemap_model::{Diagnostic, DiagnosticCode, Location, RawUrlRecord, UrlEntry, W3cDateTime};
-use sitemap_protocol::{ChangeRecord, DecodeError, SourceRecord};
-use sitemap_reader::{InspectOptions, Item, inspect};
-use sitemap_snapshot::{
+use advanced_sitemap_index::{PartitionSummary, PushError, partition_name};
+use advanced_sitemap_model::{
+    Diagnostic, DiagnosticCode, Location, RawUrlRecord, UrlEntry, W3cDateTime,
+};
+use advanced_sitemap_protocol::{ChangeRecord, DecodeError, SourceRecord};
+use advanced_sitemap_reader::{InspectOptions, Item, inspect};
+use advanced_sitemap_snapshot::{
     Digest, Record as SnapshotRecord, SequenceDigest, SnapshotBuilder, digest128,
 };
-use sitemap_storage::ArtifactStore;
-use sitemap_xml::{Namespaces, encode_url};
+use advanced_sitemap_storage::ArtifactStore;
+use advanced_sitemap_xml::{Namespaces, encode_url};
 
 use super::{Engine, EngineError, InvalidPolicy, RunMode, StreamOutcome, open_snapshot};
 use crate::manifest::Manifest;
@@ -125,7 +127,7 @@ impl Engine {
         // staged partition can be renamed.
         if partitions.is_empty()
             && reused.len() == 1
-            && config.layout.index == sitemap_index::IndexMode::Auto
+            && config.layout.index == advanced_sitemap_index::IndexMode::Auto
         {
             let _ = store.discard();
             return Err(refuse(
@@ -461,7 +463,7 @@ impl Engine {
         let Some(base) = &self.config.layout.public_base_url else {
             return Ok(lastmods);
         };
-        let name = sitemap_storage::ArtifactName::new(index.name.clone())
+        let name = advanced_sitemap_storage::ArtifactName::new(index.name.clone())
             .map_err(|e| EngineError::Config(e.to_string()))?;
         let bytes = store
             .read_published(&name)?
@@ -500,7 +502,7 @@ impl Engine {
     ) -> Result<Option<(Vec<PartitionSummary>, SnapshotBuilder)>, EngineError> {
         let config = &self.config;
         let mut builder = SnapshotBuilder::new(&settings.directory, settings.memory_budget);
-        let mut partitioner = sitemap_index::Partitioner::new(
+        let mut partitioner = advanced_sitemap_index::Partitioner::new(
             store,
             config.strategy,
             config.limits,
@@ -697,7 +699,7 @@ fn read_partition(
 }
 
 /// Parses a 32-character hexadecimal digest from a manifest.
-fn parse_digest(hex: &str) -> Option<sitemap_index::FileDigest> {
+fn parse_digest(hex: &str) -> Option<advanced_sitemap_index::FileDigest> {
     if hex.len() != 32 {
         return None;
     }

@@ -62,26 +62,26 @@ pub use report::{
 };
 pub use sitemap::{Sitemap, SitemapBuilder, SitemapError};
 
-pub use sitemap_index::{
+pub use advanced_sitemap_index::{
     IndexMode, Layout, PartitionLimits, PartitionStrategy, PublicBaseUrl, fnv1a64,
 };
-pub use sitemap_model::{
+pub use advanced_sitemap_model::{
     Alternate, ChangeFreq, DateTimePrecision, Diagnostic, DiagnosticCode, Image, IndexEntry,
     LanguageTag, Location, Priority, RawAlternate, RawImage, RawUrlRecord, Severity, SitemapUrl,
     UrlEntry, UrlError, W3cDateTime, limits,
 };
-pub use sitemap_protocol::{self as protocol, ConfigDocument, SourceRecord};
-pub use sitemap_reader::{
+pub use advanced_sitemap_protocol::{self as protocol, ConfigDocument, SourceRecord};
+pub use advanced_sitemap_reader::{
     self as reader, DocumentKind, InspectOptions, InspectReport, Item, ReaderLimits,
 };
-pub use sitemap_robots::{RobotsConfig, RobotsGroup, RobotsTxt};
-pub use sitemap_snapshot::{digest128, to_hex};
-pub use sitemap_storage::{
+pub use advanced_sitemap_robots::{RobotsConfig, RobotsGroup, RobotsTxt};
+pub use advanced_sitemap_snapshot::{digest128, to_hex};
+pub use advanced_sitemap_storage::{
     ArtifactName, ArtifactStore, ArtifactWriter, DirectoryLock, FsStore, LOCK_FILE, MemoryStore,
     NullStore, Publication, StoreDescription,
 };
-pub use sitemap_validation::{ValidationMode, ValidationOptions, Validator};
-pub use sitemap_xml::{self as xml, Namespaces};
+pub use advanced_sitemap_validation::{ValidationMode, ValidationOptions, Validator};
+pub use advanced_sitemap_xml::{self as xml, Namespaces};
 
 /// Version of the engine.
 pub const ENGINE_VERSION: &str = env!("CARGO_PKG_VERSION");

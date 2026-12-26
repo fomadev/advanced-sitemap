@@ -8,19 +8,23 @@ edition = "2024"
 rust-version = "1.89"
 license-file = "LICENSE"
 repository = "https://github.com/fomadev/advanced-sitemap"
+homepage = "https://github.com/fomadev/advanced-sitemap"
+authors = ["Fordima Inc."]
+keywords = ["sitemap", "seo", "xml", "robots-txt", "crawler"]
+categories = ["web-programming", "encoding"]
 publish = false
 
 [workspace.dependencies]
-sitemap-model = { path = "crates/sitemap-model" }
-sitemap-validation = { path = "crates/sitemap-validation" }
-sitemap-xml = { path = "crates/sitemap-xml" }
-sitemap-storage = { path = "crates/sitemap-storage" }
-sitemap-index = { path = "crates/sitemap-index" }
-sitemap-protocol = { path = "crates/sitemap-protocol" }
-sitemap-reader = { path = "crates/sitemap-reader" }
-sitemap-robots = { path = "crates/sitemap-robots" }
-sitemap-snapshot = { path = "crates/sitemap-snapshot" }
-advanced-sitemap = { path = "crates/advanced-sitemap" }
+advanced-sitemap-model = { version = "0.1.0", path = "crates/sitemap-model" }
+advanced-sitemap-validation = { version = "0.1.0", path = "crates/sitemap-validation" }
+advanced-sitemap-xml = { version = "0.1.0", path = "crates/sitemap-xml" }
+advanced-sitemap-storage = { version = "0.1.0", path = "crates/sitemap-storage" }
+advanced-sitemap-index = { version = "0.1.0", path = "crates/sitemap-index" }
+advanced-sitemap-protocol = { version = "0.1.0", path = "crates/sitemap-protocol" }
+advanced-sitemap-reader = { version = "0.1.0", path = "crates/sitemap-reader" }
+advanced-sitemap-robots = { version = "0.1.0", path = "crates/sitemap-robots" }
+advanced-sitemap-snapshot = { version = "0.1.0", path = "crates/sitemap-snapshot" }
+advanced-sitemap = { version = "0.1.0", path = "crates/advanced-sitemap" }
 
 url = "2.5.9"
 serde = { version = "1.0.230", features = ["derive"] }

@@ -13,7 +13,7 @@
 use std::collections::HashSet;
 use std::fmt::Write as _;
 
-use sitemap_model::{Diagnostic, DiagnosticCode, Location, SitemapUrl};
+use advanced_sitemap_model::{Diagnostic, DiagnosticCode, Location, SitemapUrl};
 
 /// Crawlers must parse at least 500 KiB of robots.txt (RFC 9309, 2.5).
 pub const MAX_ROBOTS_BYTES: usize = 500 * 1024;

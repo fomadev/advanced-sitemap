@@ -1,7 +1,7 @@
 //! Times each stage of a snapshot on N records: building (sort and spill),
 //! writing, reading back and diffing two snapshots.
 //!
-//! cargo run --release -p sitemap-snapshot --example snapshot_stages -- 1000000 DIR [sorted]
+//! cargo run --release -p advanced-sitemap-snapshot --example snapshot_stages -- 1000000 DIR [sorted]
 
 #![allow(clippy::unwrap_used, clippy::expect_used, missing_docs)]
 
@@ -10,7 +10,7 @@ use std::io::{BufReader, BufWriter, Write};
 use std::path::PathBuf;
 use std::time::Instant;
 
-use sitemap_snapshot::{Record, SnapshotBuilder, SnapshotReader, diff, digest128};
+use advanced_sitemap_snapshot::{Record, SnapshotBuilder, SnapshotReader, diff, digest128};
 
 fn records(n: u64, sorted: bool) -> Vec<Record> {
     let mut out: Vec<Record> = (0..n)

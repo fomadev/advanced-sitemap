@@ -14,8 +14,8 @@ use std::collections::HashSet;
 mod news;
 mod video;
 
-use sitemap_model::limits::MAX_IMAGES_PER_URL;
-use sitemap_model::{
+use advanced_sitemap_model::limits::MAX_IMAGES_PER_URL;
+use advanced_sitemap_model::{
     Alternate, ChangeFreq, Diagnostic, DiagnosticCode, Image, LanguageTag, Location, Priority,
     RawUrlRecord, Severity, SitemapUrl, UrlEntry, UrlError, W3cDateTime,
 };
@@ -470,7 +470,7 @@ fn missing(location: &Location, field: &str) -> Diagnostic {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use sitemap_model::{RawAlternate, RawImage};
+    use advanced_sitemap_model::{RawAlternate, RawImage};
 
     fn run(validator: &Validator, raw: &RawUrlRecord) -> (Option<UrlEntry>, Vec<Diagnostic>) {
         let mut out = Vec::new();

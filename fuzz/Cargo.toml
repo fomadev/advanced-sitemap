@@ -15,7 +15,7 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 advanced-sitemap = { path = "../crates/advanced-sitemap" }
-sitemap-snapshot = { path = "../crates/sitemap-snapshot" }
+advanced-sitemap-snapshot = { path = "../crates/sitemap-snapshot" }
 
 [[bin]]
 name = "xml_reader"

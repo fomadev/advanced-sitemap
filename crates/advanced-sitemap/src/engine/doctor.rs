@@ -4,9 +4,9 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
+use advanced_sitemap_snapshot::{digest128, open_file as open_snapshot, to_hex};
+use advanced_sitemap_storage::{DirectoryLock, FsStore, LOCK_FILE, STAGING_PREFIX};
 use serde::Serialize;
-use sitemap_snapshot::{digest128, open_file as open_snapshot, to_hex};
-use sitemap_storage::{DirectoryLock, FsStore, LOCK_FILE, STAGING_PREFIX};
 
 use super::Engine;
 use crate::manifest::Manifest;

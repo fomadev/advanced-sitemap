@@ -11,7 +11,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use sitemap_model::{Diagnostic, DiagnosticCode, Location, UrlEntry};
+use advanced_sitemap_model::{Diagnostic, DiagnosticCode, Location, UrlEntry};
 
 use crate::engine::fingerprint;
 
@@ -137,7 +137,7 @@ impl ReciprocityChecker {
 
 #[cfg(test)]
 mod tests {
-    use sitemap_model::{LanguageTag, SitemapUrl};
+    use advanced_sitemap_model::{LanguageTag, SitemapUrl};
 
     use super::*;
 

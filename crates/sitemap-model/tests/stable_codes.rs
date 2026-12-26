@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use sitemap_model::{DiagnosticCode, Severity};
+use advanced_sitemap_model::{DiagnosticCode, Severity};
 
 fn frozen() -> Vec<(&'static str, &'static str)> {
     include_str!("stable_codes.txt")

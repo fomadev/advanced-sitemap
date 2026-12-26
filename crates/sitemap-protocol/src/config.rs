@@ -41,7 +41,7 @@ pub struct ConfigDocument {
     pub urls: Option<Vec<serde_json::Value>>,
     /// robots.txt to publish with the sitemaps (since 1.1).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub robots: Option<sitemap_robots::RobotsConfig>,
+    pub robots: Option<advanced_sitemap_robots::RobotsConfig>,
     /// URL-level snapshot and change report (since 1.1).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub state: Option<StateSection>,

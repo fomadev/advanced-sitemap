@@ -1,17 +1,21 @@
 [package]
-name = "sitemap-index"
+name = "advanced-sitemap-index"
 description = "Partitioning of sitemap entries under protocol limits, and sitemap index planning."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
 publish.workspace = true
 
 [dependencies]
-sitemap-model.workspace = true
-sitemap-xml.workspace = true
-sitemap-storage.workspace = true
+advanced-sitemap-model.workspace = true
+advanced-sitemap-xml.workspace = true
+advanced-sitemap-storage.workspace = true
 blake3.workspace = true
 
 [lints]

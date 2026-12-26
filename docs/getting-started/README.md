@@ -5,7 +5,7 @@
 Requires Rust (the toolchain is pinned by `rust-toolchain.toml`).
 
 ```sh
-cargo build --release -p sitemap-cli
+cargo build --release -p advanced-sitemap-cli
 cargo test --workspace
 ```
 
