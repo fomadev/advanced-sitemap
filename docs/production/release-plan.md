@@ -22,10 +22,10 @@ explicite du propriétaire du projet.
 |---|---|
 | ~~Approbation des ADR-0010 à 0013~~ acceptés le 2026-11-22 | — |
 | ~~Clarifications FPL 1.1 et titulaire des droits~~ décidé le 2026-11-22 : FPL v1.0 conservée, Fordima Inc. | — |
-| Publication atomique d'ensemble (révisions + pointeur) ou maintien de l'ordre actuel | R2 |
-| MSRV 1.89 et politique MSRV | 1.0 |
-| Nom de l'option de mode d'exécution (`--execution-mode`) | Lot B |
-| Publication sur crates.io (noms de crates, métadonnées) | Distribution |
+| ~~Publication atomique d'ensemble ou maintien de l'ordre actuel~~ décidé le 2026-12-26 : l'ordre actuel est conservé en 1.x (l'ensemble mixte est documenté, détecté et réparé) ; une publication par révisions pourra venir dans une mineure, sans casser le format | — |
+| ~~MSRV 1.89 et politique MSRV~~ décidé le 2026-12-26 : 1.89, montée seulement en mineure, vers une version de Rust d'au moins six mois | — |
+| ~~Nom de l'option `--execution-mode`~~ décidé le 2026-12-26 : conservé | — |
+| ~~Noms de crates et métadonnées~~ décidé le 2026-12-26 : préfixe `advanced-sitemap-*`, métadonnées crates.io renseignées ; la publication elle-même attend l'accord du propriétaire | Distribution |
 
 ## 3. Conditions de sortie (release gate)
 
