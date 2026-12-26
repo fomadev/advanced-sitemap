@@ -1,7 +1,30 @@
 # Distribution par écosystème (recommandation)
 
-Aucun binding n'est implémenté à ce stade. Le contrat commun à toutes les
-voies est le protocole JSON v1 et les fixtures `fixtures/conformance`.
+Le binding Node.js est implémenté dans [`bindings/node`](../../bindings/node/README.md)
+(paquet `@advanced-sitemap/engine`, N-API via napi-rs). Les autres voies
+passent par la CLI. Le contrat commun à toutes les voies est le protocole
+JSON v1 et les fixtures `fixtures/conformance`.
+
+## Binding Node.js
+
+- Surface : `generate`, `validate`, `generateInMemory`, `apply`, `explain`,
+  `doctor`, `inspect`, `inspectFiles`, `diff`, `engineVersion`. Toutes les
+  fonctions (sauf `engineVersion`) sont asynchrones et s'exécutent hors du
+  thread principal de Node.
+- Les rapports sont les mêmes documents JSON versionnés que la CLI en
+  `--format json`. Les erreurs qui arrêtent le moteur rejettent la promesse
+  avec un `AdvancedSitemapError` (`kind` : `config`, `io`, `input`,
+  `limit`, `conflict`...). Les problèmes de données restent des diagnostics.
+- Le crate `bindings/node` est hors du workspace : napi-rs génère du code
+  `unsafe`, interdit dans le workspace (`unsafe_code = "forbid"`). Le code
+  écrit à la main n'en contient pas.
+- Distribution : un paquet principal et un paquet précompilé par plateforme
+  (`@advanced-sitemap/engine-<triple>`, champs `os`, `cpu`, `libc`) en
+  dépendances optionnelles. Sept cibles : Linux x64 glibc et musl, Linux
+  ARM64, macOS ARM64 et x64, Windows x64 et ARM64. Le workflow
+  `node-binding.yml` les construit, les teste (Node 20, 22 et 24) et les
+  empaquette ; rien n'est publié.
+- Le runtime Edge et les navigateurs ne chargent pas d'addon natif.
 
 | Écosystème | Voie recommandée en premier | Alternative | Raisons |
 |---|---|---|---|
@@ -27,9 +50,7 @@ voies est le protocole JSON v1 et les fixtures `fixtures/conformance`.
 
 ## Ordre proposé
 
-1. **Node.js (phase 6)** : `generate(config, records) -> report` et un writer
-   en flux. Tests : mêmes fixtures que Rust et la CLI, comparaison octet par
-   octet (la sérialisation est déterministe).
+1. **Node.js** : fait (voir plus haut).
 2. **Python (phase 7)** : même surface, mêmes fixtures.
 3. **ABI C (`sitemap-ffi`)** seulement si Go, .NET ou PHP-FFI le justifient,
    avec une interface minimale (`generate_json(const char*) -> char*`).

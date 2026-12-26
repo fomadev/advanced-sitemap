@@ -22,6 +22,11 @@ confidence-threshold = 0.9
 # Public License, which has no SPDX identifier); cargo-deny skips private
 # crates with this setting. Copyleft licenses must never be added here: they
 # are incompatible with the FPL (see docs/legal/fpl-review.md).
+# ISC is permissive; libloading comes in through napi (Node binding only).
+[[licenses.exceptions]]
+allow = ["ISC"]
+crate = "libloading"
+
 [licenses.private]
 ignore = true
 

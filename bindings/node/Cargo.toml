@@ -1,0 +1,32 @@
+# Node.js binding of the engine (N-API, napi-rs).
+# Outside the workspace: napi-rs generates `unsafe` glue code, which the
+# workspace forbids, and the addon is shipped through npm, not crates.io.
+[package]
+name = "advanced-sitemap-node"
+description = "Node.js binding (N-API) of the Advanced Sitemap engine."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license-file = "../../LICENSE"
+repository = "https://github.com/fomadev/advanced-sitemap"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+advanced-sitemap = { path = "../../crates/advanced-sitemap" }
+napi = { version = "3.18", default-features = false, features = ["napi6"] }
+napi-derive = "3.9"
+serde = "1.0.230"
+serde_json = "1.0.157"
+
+[build-dependencies]
+napi-build = "2.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"

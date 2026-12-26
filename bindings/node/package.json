@@ -1,0 +1,31 @@
+{
+  "name": "@advanced-sitemap/engine",
+  "version": "0.1.0",
+  "description": "Node.js binding of the Advanced Sitemap engine: validation, streaming generation, partitioning, sitemap indexes, diff and change feeds.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Fordima Inc.",
+  "homepage": "https://github.com/fomadev/advanced-sitemap/tree/main/bindings/node",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fomadev/advanced-sitemap.git",
+    "directory": "bindings/node"
+  },
+  "keywords": ["sitemap", "seo", "xml", "robots.txt", "napi"],
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "triple.js", "LICENSE", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "optionalDependencies": {
+    "@advanced-sitemap/engine-linux-x64-gnu": "0.1.0",
+    "@advanced-sitemap/engine-linux-x64-musl": "0.1.0",
+    "@advanced-sitemap/engine-linux-arm64-gnu": "0.1.0",
+    "@advanced-sitemap/engine-darwin-arm64": "0.1.0",
+    "@advanced-sitemap/engine-darwin-x64": "0.1.0",
+    "@advanced-sitemap/engine-win32-x64-msvc": "0.1.0",
+    "@advanced-sitemap/engine-win32-arm64-msvc": "0.1.0"
+  }
+}
