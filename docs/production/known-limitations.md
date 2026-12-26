@@ -40,6 +40,12 @@ Toutes les bornes sont listées dans [docs/concepts/limits.md](../concepts/limit
 - Il n'y a pas de repli automatique d'`apply` vers une génération
   complète : un flux refusé doit être relancé en `generate` (choix voulu,
   pour ne jamais ignorer un flux).
+- `apply` ne travaille que sur une publication découpée en
+  `<stem>-<n>.xml`. Si un flux ne laisse qu'une seule partition non
+  vide, la publication devient un seul `sitemap.xml`, comme le ferait
+  une génération complète. Les `apply` suivants sont alors refusés
+  jusqu'au prochain `generate`. Si la partition restante n'est pas
+  réécrite par le flux, `apply` refuse tout de suite.
 
 ## Plateformes
 
