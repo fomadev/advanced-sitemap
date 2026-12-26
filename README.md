@@ -16,11 +16,11 @@ and publishes through a staging area. It does not depend on any web
 framework. The same engine is meant to back the FomaDev integrations for
 Next.js, Nuxt, Laravel, Django and others.
 
-> Status: **0.1.0, pre-release.** Usable for real tests and supervised
-> pilots, not yet for critical production: see the
-> [production readiness audit](docs/production/readiness-matrix.md).
-> Nothing is published to crates.io or npm. APIs and contracts may change
-> before 1.0.
+> Status: **1.0.0.** The Rust API, the CLI, the JSON protocol and the
+> persisted formats follow [Semantic Versioning](docs/production/semver-policy.md).
+> Read the [production readiness audit](docs/production/readiness-matrix.md)
+> and the [known limitations](docs/production/known-limitations.md) before
+> you use it in production. Nothing is published to crates.io or npm yet.
 
 ## What works today
 
