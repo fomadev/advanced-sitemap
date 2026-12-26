@@ -1,0 +1,7 @@
+target/
+*.node
+node_modules/
+LICENSE
+*.tgz
+npm/*/package/
+npm/
