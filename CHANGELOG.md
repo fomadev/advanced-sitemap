@@ -6,6 +6,10 @@ contain breaking changes.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-26
+
+First stable release. Everything below is part of it.
+
 ### Added
 
 - Node.js binding `@advanced-sitemap/engine` (N-API, `bindings/node`):

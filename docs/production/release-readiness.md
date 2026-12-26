@@ -6,8 +6,10 @@ décider. Aucune version n'est publiée.
 
 ## 1. Verdict
 
-**Techniquement prêt pour une version candidate 0.1.0, non publiable en
-l'état.** Le code, les tests, la CI et les artefacts sont prêts ; la
+**Version 1.0.0 prête, non publiée.** Au 2026-12-26 : versions portées à
+1.0.0, noms de crates et métadonnées crates.io fixés, binding Node.js
+construit et testé sur sept plateformes, workflow de release sur tag
+(section 5). Le code, les tests, la CI et les artefacts sont prêts ; la
 licence est décidée (R19), les notices des dépendances sont jointes aux
 archives (R27) et les ADR-0010 à 0013 sont acceptés (R18). Reste votre
 autorisation de publier (section 3).
@@ -59,8 +61,7 @@ se lance à la main (`workflow_dispatch`) et sur une PR qui le modifie. Il :
 4. les garde 14 jours comme artefacts du workflow. Il ne crée ni tag, ni
    release, ni paquet.
 
-Le numéro reste `0.1.0` : changer de version est une décision de
-publication. Le commit figure dans le nom de l'archive et dans
+Le numéro est `1.0.0`. Le commit figure dans le nom de l'archive et dans
 `BUILDINFO.txt`.
 
 ## 5. Publier, une fois autorisé (non fait)

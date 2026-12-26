@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generator": "advanced-sitemap 0.1.0",
+  "generator": "advanced-sitemap 1.0.0",
   "totalUrls": 3,
   "artifacts": [
     {

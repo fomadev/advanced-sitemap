@@ -198,7 +198,7 @@ Google's news sitemap documentation and its `sitemap-news/0.9` XSD:
 ```json
 {
   "schemaVersion": "1.0",
-  "engineVersion": "0.1.0",
+  "engineVersion": "1.0.0",
   "status": "published | failed | valid | invalid",
   "stats": { "records": 5, "validRecords": 5, "invalidRecords": 0, "duplicates": 0, "urlsWritten": 5 },
   "artifacts": [ { "name": "sitemap-1.xml", "kind": "sitemap", "entries": 2, "bytes": 401 } ],
